@@ -6,7 +6,7 @@ export function startOKXStream(onData: (data: MarketData) => void) {
     const wsURL = `wss://ws.okx.com:8443/ws/v5/public`;
 
     let reconnectAttempt = 0;
-    let maxReconnectDelay = 30000;
+    const maxReconnectDelay = 30000;
 
     const connect = () => {
         const OKXSocket = new WebSocket(wsURL);
@@ -22,6 +22,7 @@ export function startOKXStream(onData: (data: MarketData) => void) {
                     instId: instId.toUpperCase().replace('USDT', '-USDT'),
                 })),
             };
+            
             console.log('Sending OKX subscription:', JSON.stringify(subscribeMsg, null, 2));
             OKXSocket.send(JSON.stringify(subscribeMsg));
         });
